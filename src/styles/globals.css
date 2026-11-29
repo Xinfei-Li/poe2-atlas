@@ -14,7 +14,6 @@ body {
   color: var(--foreground);
   font-family: Arial, 'Microsoft YaHei', sans-serif;
   font-size: 16px;
-  background: #0d1013 url('/market/trade-reference.png') center top / max(100vw, 2048px) auto
     no-repeat fixed;
 }
 button,
