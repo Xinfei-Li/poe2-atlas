@@ -1,0 +1,622 @@
+.directory-back {
+  padding: 7px 12px;
+  color: #a9d0ff;
+  font-size: 14px;
+}
+.topnav .private-label {
+  margin-left: auto;
+}
+.directory-editor-link {
+  padding: 7px 12px;
+  font-size: 14px;
+  color: #a9d0ff;
+}
+.category-bar {
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #0e1115;
+  border-bottom: 1px solid #2d3136;
+  font-size: 14px;
+  color: #fff8e1;
+}
+.category-bar [data-slot='select-trigger'] {
+  width: 130px;
+  border-radius: 0;
+  background: #1e2124;
+  height: 32px;
+}
+.category-bar small {
+  color: #96958d;
+  font-size: 12px;
+}
+.directory {
+  padding-bottom: 30px;
+}
+.directory-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 26px 28px 20px;
+}
+.directory-heading h1 {
+  margin: 0;
+  color: #fff8e1;
+  font-size: 24px;
+  font-weight: 400;
+}
+.directory-heading p {
+  margin: 10px 0 0;
+  color: #aaa393;
+  font-size: 14px;
+}
+.directory-heading .save-button {
+  min-width: 150px;
+  text-decoration: none;
+  font-size: 14px;
+}
+.category-index {
+  display: flex;
+  gap: 5px;
+  padding: 0 28px 24px;
+  flex-wrap: wrap;
+}
+.category-index a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #e0c98e;
+  background: #1e2124;
+  border: 1px solid #3d3729;
+  padding: 11px 20px;
+  text-decoration: none;
+  font-size: 14px;
+}
+.category-index a:hover {
+  background: #373124;
+  color: #fff8e1;
+}
+.category-index a span {
+  font:
+    14px FontinSmallCaps,
+    sans-serif;
+  color: #a9d0ff;
+  margin-left: 8px;
+}
+.directory-sections {
+  padding: 0 28px;
+}
+.directory-section {
+  scroll-margin-top: 20px;
+  margin-bottom: 30px;
+}
+.directory-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #465260;
+  padding: 9px 0;
+  margin-bottom: 10px;
+}
+.directory-section-heading h2 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff8e1;
+  font-size: 17px;
+  font-weight: 400;
+}
+.directory-count {
+  font:
+    14px FontinSmallCaps,
+    sans-serif;
+  color: #999;
+}
+.directory-section-heading > a {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #a9d0ff;
+  font-size: 13px;
+  text-decoration: none;
+}
+.archive-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.archive-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 17px 18px;
+  background: #14171a;
+  border: 1px solid #2d3136;
+  border-left: 2px solid #634928;
+  text-decoration: none;
+  min-width: 0;
+}
+.archive-card:hover {
+  background: #242b31;
+  border-color: #8b7548;
+}
+.archive-card > div {
+  min-width: 0;
+}
+.archive-card h3 {
+  font:
+    18px/1.4 FontinSmallCaps,
+    'Microsoft YaHei',
+    sans-serif;
+  color: #fff8e1;
+  margin: 0 0 8px;
+  overflow-wrap: anywhere;
+}
+.archive-card p {
+  font-size: 13px;
+  color: #a9d0ff;
+  margin: 0 0 10px;
+  overflow-wrap: anywhere;
+}
+.archive-card p span {
+  color: #a9a69c;
+}
+.archive-card small {
+  font-size: 12px;
+  color: #8d9397;
+}
+.archive-card > svg {
+  color: #b99b61;
+}
+.directory-empty {
+  font-size: 14px;
+  color: #838789;
+  background: #101315;
+  padding: 15px;
+  margin: 0;
+}
+.directory-intro,
+.directory-loading {
+  color: #b8b0a0;
+  font-size: 14px;
+  padding: 15px 28px;
+  line-height: 1.8;
+}
+.directory-intro a {
+  color: #a9d0ff;
+  text-decoration: underline;
+}
+.directory-loading {
+  min-height: 180px;
+}
+@media (max-width: 1000px) {
+  .archive-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .directory-heading {
+    padding: 18px 14px;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .directory-heading h1 {
+    font-size: 21px;
+  }
+  .category-index {
+    padding: 0 14px 18px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .category-index a {
+    padding: 10px 12px;
+  }
+  .category-index a span {
+    margin-left: auto;
+  }
+  .directory-sections {
+    padding: 0 14px;
+  }
+  .archive-cards {
+    grid-template-columns: 1fr;
+  }
+  .category-bar {
+    flex-wrap: wrap;
+  }
+  .category-bar small {
+    width: 100%;
+  }
+  .directory-intro,
+  .directory-loading {
+    padding: 15px 14px;
+  }
+  .directory-back,
+  .directory-editor-link {
+    font-size: 13px;
+  }
+}
+.storage-notice {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 20px;
+  margin: 0;
+  color: #bcb6a6;
+  background: #151a1e;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.storage-notice a {
+  white-space: nowrap;
+  color: #a9d0ff;
+}
+.directory-tabbar > [data-slot='tabs-list'] {
+  margin: 0 28px 10px;
+  border-radius: 0;
+  height: 40px;
+  background: #1e2124;
+}
+.directory-tabs [data-slot='tabs-trigger'] {
+  border-radius: 0;
+  padding: 8px 18px;
+}
+.directory-tabs [data-slot='tabs-trigger'][data-state='active'] {
+  background: #634928;
+  color: #fff8e1;
+}
+.directory-controls > .storage-notice {
+  margin: 0 28px 18px;
+}
+.directory .topnav {
+  justify-content: space-between;
+}
+@media (max-width: 600px) {
+  .storage-notice {
+    padding: 10px 12px;
+    flex-wrap: wrap;
+  }
+  .directory-tabbar > [data-slot='tabs-list'] {
+    margin-inline: 14px;
+  }
+  .directory-controls > .storage-notice {
+    margin-inline: 14px;
+  }
+}
+.archive-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0;
+  gap: 0;
+}
+.archive-card-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 17px 18px;
+  text-decoration: none;
+  min-width: 0;
+  flex: 1;
+}
+.archive-card-main > div {
+  min-width: 0;
+}
+.archive-card-main > svg {
+  flex-shrink: 0;
+  color: #b99b61;
+}
+.archive-source-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 18px 14px;
+  padding: 6px 10px;
+  border: 1px solid #45505a;
+  background: #1e252c;
+  color: #a9d0ff;
+  font-size: 12px;
+  text-decoration: none;
+}
+.archive-source-link:hover {
+  background: #304152;
+  color: #fff8e1;
+}
+.archive-source-link:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.archive-source-link:focus-visible,
+.archive-card-main:focus-visible {
+  outline: 2px solid #d9c99f;
+  outline-offset: 2px;
+}
+.directory-heading-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.directory-manage,
+.category-expand {
+  border: 1px solid #655432;
+  background: #1e2124;
+  color: #e0c98e;
+  padding: 7px 12px;
+  font-size: 13px;
+}
+.directory-manage[aria-pressed='true'] {
+  background: #634928;
+  color: #fff;
+}
+.category-expand-bottom {
+  display: block;
+  margin: 12px auto 0;
+  min-width: 160px;
+}
+.archive-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 14px;
+  border-top: 1px solid #343a40;
+}
+.archive-card-actions button {
+  flex: 1;
+  white-space: nowrap;
+  font-size: 12px;
+  padding: 6px 7px;
+  background: #1e252c;
+  border: 1px solid #45505a;
+  color: #bcd6ef;
+}
+.archive-card-actions .archive-delete {
+  color: #f0a09b;
+  border-color: #65403c;
+}
+.archive-card-actions button:disabled {
+  opacity: 0.35;
+}
+.archive-tools .save-button {
+  min-width: 0;
+  background: #102d4a;
+  border-color: #3c5270;
+}
+.item-search-input {
+  width: 100%;
+  font-family: FontinSmallCaps, Georgia, serif;
+  font-size: 16px;
+  color: #fff;
+  text-align: left;
+  outline-offset: -1px;
+}
+.directory-search-tools,
+.directory-bulk {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0 28px 16px;
+  font-size: 13px;
+}
+.directory-search-tools input {
+  flex: 1;
+  min-width: 200px;
+  padding: 9px 12px;
+}
+.directory-search-tools button,
+.directory-bulk button,
+.directory .group-actions button {
+  border: 1px solid #544b38;
+  background: #1e252c;
+  color: #e0c98e;
+  padding: 7px 10px;
+}
+.directory select {
+  border: 1px solid #45505a;
+  border-radius: 0;
+  background: #1e2124;
+  color: #eee;
+  padding: 7px;
+  max-width: 100%;
+  font-size: 13px;
+}
+.directory-bulk {
+  padding: 12px;
+  background: #18212a;
+  border: 1px solid #45505a;
+}
+.directory-section-heading {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.directory .group-actions {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-left: auto;
+  font-size: 12px;
+}
+.archive-select {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 16px;
+  font-size: 12px;
+  color: #c5c7c7;
+  border-bottom: 1px solid #30383e;
+}
+.archive-select input {
+  accent-color: #b8903f;
+  width: 16px;
+  height: 16px;
+}
+.archive-card.is-selected {
+  border-color: #c4a365;
+  background: #252b31;
+}
+.archive-card-actions select {
+  width: 100%;
+  cursor: pointer;
+}
+.directory-search-tools > span {
+  color: #a5abb0;
+}
+.directory button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+@media (max-width: 600px) {
+  .directory-search-tools,
+  .directory-bulk {
+    margin-inline: 14px;
+  }
+  .directory .group-actions {
+    margin-left: 0;
+  }
+  .directory-section-heading h2 {
+    width: 100%;
+  }
+}
+
+.directory-home-link {
+  margin-right: auto;
+  padding: 8px 14px;
+  color: #e0c98e;
+  font-size: 14px;
+  text-decoration: none;
+}
+.directory-home-link:hover {
+  background: #373124;
+  color: #fff;
+}
+
+.atlas-card-note {
+  padding: 0 18px 14px;
+  white-space: pre-wrap;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: #b8b0a0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.directory-search-tools input[hidden] {
+  display: none;
+}
+
+/* Crop the textured ATLAS lettering into the original plaque, preserving its frame. */
+.atlas-logo {
+  position: relative;
+}
+.atlas-logo > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.atlas-logo-lettering {
+  position: absolute;
+  left: 28%;
+  top: 70.8%;
+  width: 44%;
+  height: 14.8%;
+  overflow: hidden;
+  filter: brightness(1.18);
+  pointer-events: none;
+}
+
+/* Keep the controls solid black; only the archive results reveal the backdrop. */
+body:has(.workbench.directory) {
+  background-size: cover;
+}
+.workbench.directory {
+  background: transparent;
+  padding-bottom: 0;
+}
+.directory .topnav,
+.directory .directory-heading {
+  background: #000;
+}
+.directory-tabs {
+  gap: 0;
+}
+.directory-tabbar,
+.directory-controls {
+  display: flow-root;
+  background: #000;
+}
+.directory-tabbar {
+  padding-bottom: 8px;
+}
+.directory-results {
+  display: flow-root;
+  background: rgba(0, 0, 0, 0.66);
+  padding: 10px 0 30px;
+}
+.directory .directory-empty {
+  background: rgba(0, 0, 0, 0.36);
+  color: #a5a29a;
+}
+.directory .directory-section-heading {
+  border-bottom-color: rgba(180, 162, 126, 0.3);
+}
+.directory .archive-card {
+  background: rgba(0, 0, 0, 0.92);
+  border-color: rgba(137, 119, 85, 0.38);
+  border-left-color: #76582f;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+}
+.directory .archive-card:hover {
+  background: rgba(6, 7, 8, 0.96);
+  border-color: #8b7548;
+}
+.directory .archive-card.is-selected {
+  background: rgba(18, 15, 9, 0.97);
+  border-color: #c4a365;
+}
+
+.atlas-management-dialog {
+  background: #151a1e;
+  color: #e4d3b0;
+  border: 1px solid #927441;
+  border-radius: 4px;
+  padding: 24px;
+  max-width: min(480px, calc(100vw - 32px));
+  width: 100%;
+  box-shadow: 0 20px 90px #0009;
+}
+.atlas-management-dialog::backdrop {
+  background: #000b;
+}
+.atlas-management-dialog h2 {
+  font-size: 17px;
+  line-height: 1.8;
+  margin: 0 0 18px;
+  overflow-wrap: anywhere;
+}
+.atlas-management-dialog input {
+  width: 100%;
+  padding: 10px;
+}
+.atlas-management-dialog form > div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+}
+.atlas-management-dialog button {
+  padding: 9px 22px;
+  border: 1px solid #6a573a;
+  background: #29271f;
+  color: #eedcb6;
+}
+.atlas-management-dialog button[type='submit'] {
+  background: #65502a;
+}
