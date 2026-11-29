@@ -22,7 +22,7 @@
     {
       "binding": "DB",
       "database_name": "poe2-atlas-db",
-      "database_id": "REPLACE_WITH_D1_ID"
+      "database_id": "bf9c0507-a41a-416b-b907-79d6d6e55722"
     }
   ],
   "env": {
@@ -43,7 +43,7 @@
         {
           "binding": "DB",
           "database_name": "poe2-atlas-preview-db",
-          "database_id": "REPLACE_WITH_PREVIEW_D1_ID"
+          "database_id": "4110613c-25d6-4c5c-b2ee-e2534c391e11"
         }
       ]
     }
