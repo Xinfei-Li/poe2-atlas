@@ -1,9 +1,10 @@
 import { cookie, hash, sessionTokens } from '../auth.ts';
 import { json } from '../http.ts';
 import { login, returnPath } from '../views/login-page.ts';
+
 export async function authRoutes(req: Request, env: any, url: URL): Promise<Response | null> {
   const p = url.pathname;
-  if (p === '/market/login') {
+  if (p === '/atlas/login') {
     if (req.method === 'GET') return login('', returnPath(url.searchParams.get('next')));
     if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
     if (!env.ADMIN_PASSWORD) return json({ error: '请先设置 ADMIN_PASSWORD' }, 503);
@@ -33,10 +34,9 @@ export async function authRoutes(req: Request, env: any, url: URL): Promise<Resp
       'Set-Cookie': cookie(token, 28800),
       'Cache-Control': 'no-store',
     });
-    headers.append('Set-Cookie', cookie('', 0, '/market'));
     return new Response(null, { status: 303, headers });
   }
-  if (p === '/market/logout' && req.method === 'POST') {
+  if (p === '/atlas/logout' && req.method === 'POST') {
     const tokens = sessionTokens(req);
     if (tokens.length > 2) return json({ error: '登录状态无效，请清理浏览器登录信息。' }, 400);
     if (tokens.length) {
@@ -50,9 +50,7 @@ export async function authRoutes(req: Request, env: any, url: URL): Promise<Resp
       'Set-Cookie': cookie('', 0),
       'Cache-Control': 'no-store',
     });
-    headers.append('Set-Cookie', cookie('', 0, '/market'));
     return new Response(null, { status: 303, headers });
   }
-
   return null;
 }

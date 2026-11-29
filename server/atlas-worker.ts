@@ -9,15 +9,7 @@ export default {
     const url = new URL(req.url),
       p = url.pathname;
     if (p === '/') return Response.redirect(url.origin + '/atlas/' + url.search, 308);
-    if (
-      p !== '/atlas' &&
-      !p.startsWith('/atlas/') &&
-      !p.startsWith('/market/api/atlas-') &&
-      p !== '/market/login' &&
-      p !== '/market/logout' &&
-      p !== '/market/atlas' &&
-      !p.startsWith('/market/atlas/')
-    )
+    if (p !== '/atlas' && !p.startsWith('/atlas/'))
       return new Response('Not found', { status: 404 });
     try {
       if (!['GET', 'HEAD'].includes(req.method) && req.headers.get('origin') !== url.origin)
@@ -25,9 +17,9 @@ export default {
       const authResponse = await authRoutes(req, env, url);
       if (authResponse) return authResponse;
       if (
-        p === '/market/api/atlas-directory-groups' ||
-        p === '/market/api/atlas-archives' ||
-        p.startsWith('/market/api/atlas-archives/')
+        p === '/atlas/api/atlas-directory-groups' ||
+        p === '/atlas/api/atlas-archives' ||
+        p.startsWith('/atlas/api/atlas-archives/')
       )
         return await atlasApi(req, env, await admin(req, env));
       return await atlasAssets(req, env, url);

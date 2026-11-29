@@ -17,7 +17,7 @@
     $('archive-status').textContent = t;
   };
   async function api(path, method = 'GET', body) {
-    const r = await fetch('/market/api/' + path, {
+    const r = await fetch('/atlas/api/' + path, {
       method,
       cache: 'no-store',
       headers: body ? { 'Content-Type': 'application/json' } : undefined,

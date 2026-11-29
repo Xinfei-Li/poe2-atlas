@@ -56,7 +56,7 @@ export async function atlasApi(req: Request, env: any, isAdmin: boolean) {
     }
   }
   await init(db);
-  if (path === '/market/api/atlas-directory-groups') {
+  if (path === '/atlas/api/atlas-directory-groups') {
     if (req.method === 'GET') return json(await config(db));
     if (req.method !== 'PUT') return json({ error: '不支持此操作' }, 405);
     const result = directoryGroupsSchema.safeParse(body?.groups);
@@ -71,7 +71,7 @@ export async function atlasApi(req: Request, env: any, isAdmin: boolean) {
     if (!changed) return json({ error: '分组已变更，请刷新目录后重试。' }, 409);
     return json({ groups: result.data, revision: changed.revision });
   }
-  if (path === '/market/api/atlas-archives/order' || path === '/market/api/atlas-archives/move') {
+  if (path === '/atlas/api/atlas-archives/order' || path === '/atlas/api/atlas-archives/move') {
     if (req.method !== 'POST') return json({ error: '不支持此操作' }, 405);
     const ids = body?.ids;
     if (
@@ -109,7 +109,7 @@ export async function atlasApi(req: Request, env: any, isAdmin: boolean) {
     );
     return json({ ok: true });
   }
-  if (path !== '/market/api/atlas-archives') return json({ error: '接口不存在' }, 404);
+  if (path !== '/atlas/api/atlas-archives') return json({ error: '接口不存在' }, 404);
   if (req.method === 'GET') return json({ isAdmin, archives: await archives(db) });
   if (req.method === 'PATCH' || req.method === 'DELETE') {
     if (typeof body?.id !== 'string' || !body.id || body.id.length > 100)

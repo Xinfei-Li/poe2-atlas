@@ -2,7 +2,6 @@
 @import 'tw-animate-css';
 @import '../../vendor/shadcn-tailwind-4.13.0.css';
 @import './tokens.css';
-@source '../../../../packages/ui/src';
 @theme inline {
   --font-sans: Arial, Helvetica, sans-serif;
 }
@@ -14,7 +13,7 @@ body {
   color: var(--foreground);
   font-family: Arial, 'Microsoft YaHei', sans-serif;
   font-size: 16px;
-    no-repeat fixed;
+  background: var(--background);
 }
 button,
 a,

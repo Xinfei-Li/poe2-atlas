@@ -98,7 +98,7 @@ function setup() {
     request,
     login: async () => {
       const r = await request(
-        '/market/login?next=/atlas/',
+        '/atlas/login?next=/atlas/',
         'POST',
         'password=test-password&next=%2Fatlas%2F',
       );
@@ -118,28 +118,21 @@ test('atlas has canonical root routes; legacy URLs preserve archive queries when
     'https://poe2.page/atlas/editor/',
   );
   assert.equal((await request('/atlas-extra')).status, 404);
-  for (const [old, target] of [
-    ['/market/atlas', '/atlas/'],
-    ['/market/atlas/', '/atlas/'],
-    ['/market/atlas/editor/', '/atlas/editor/'],
-    ['/market/atlas/index.html', '/atlas/editor/'],
-    ['/market/atlas/plan.js', '/atlas/plan.js'],
-  ]) {
-    const r = await request(old + '?scope=local&id=saved%20plan');
-    assert.equal(r.status, 308);
-    assert.equal(
-      r.headers.get('location'),
-      'https://poe2.page' + target + '?scope=local&id=saved%20plan',
-    );
-  }
+  const legacyIndex = await request('/atlas/index.html?scope=local&id=saved%20plan');
+  assert.equal(legacyIndex.status, 308);
+  assert.equal(
+    legacyIndex.headers.get('location'),
+    'https://poe2.page/atlas/editor/?scope=local&id=saved%20plan',
+  );
+  assert.equal((await request('/market/atlas')).status, 404);
   const legacyLogin = await request(
-    '/market/login',
+    '/atlas/login',
     'POST',
     'password=test-password&next=%2Fmarket%2Fatlas%2F',
   );
   assert.equal(legacyLogin.headers.get('location'), '/atlas/');
   const bad = await request(
-    '/market/login',
+    '/atlas/login',
     'POST',
     'password=test-password&next=https://evil.example',
   );
@@ -148,7 +141,7 @@ test('atlas has canonical root routes; legacy URLs preserve archive queries when
 });
 test('public atlas CRUD is authenticated, isolated and rejects stale updates', async () => {
   const { request, login, db } = setup();
-  const path = '/market/api/atlas-archives';
+  const path = '/atlas/api/atlas-archives';
   assert.deepEqual((await (await request(path)).json()).archives, []);
   assert.equal((await request(path, 'POST', sample())).status, 403);
   const cookie = await login();
@@ -179,16 +172,16 @@ test('public atlas CRUD is authenticated, isolated and rejects stale updates', a
 test('public groups, moves and ordering preserve branch payloads and use revisions', async () => {
   const { request, login, db } = setup(),
     cookie = await login();
-  const path = '/market/api/atlas-archives';
-  const config = await (await request('/market/api/atlas-directory-groups')).json();
+  const path = '/atlas/api/atlas-archives';
+  const config = await (await request('/atlas/api/atlas-directory-groups')).json();
   const groups = [...config.groups, { id: 'custom', name: '自定义' }];
   assert.equal(
-    (await request('/market/api/atlas-directory-groups', 'PUT', { groups, revision: 0 }, cookie))
+    (await request('/atlas/api/atlas-directory-groups', 'PUT', { groups, revision: 0 }, cookie))
       .status,
     200,
   );
   assert.equal(
-    (await request('/market/api/atlas-directory-groups', 'PUT', { groups, revision: 0 }, cookie))
+    (await request('/atlas/api/atlas-directory-groups', 'PUT', { groups, revision: 0 }, cookie))
       .status,
     409,
   );

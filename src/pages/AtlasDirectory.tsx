@@ -87,7 +87,7 @@ export default function AtlasDirectory() {
             <form
               className="directory-editor-link"
               method="post"
-              action="/market/logout?next=/atlas/"
+              action="/atlas/logout?next=/atlas/"
             >
               <span>站长模式 · </span>
               <button type="submit">退出登录</button>

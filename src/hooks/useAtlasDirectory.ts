@@ -70,8 +70,8 @@ export function useAtlasDirectory() {
     }
     try {
       const [r, g] = await Promise.all([
-        fetch('/market/api/atlas-archives', { cache: 'no-store' }),
-        fetch('/market/api/atlas-directory-groups', { cache: 'no-store' }),
+        fetch('/atlas/api/atlas-archives', { cache: 'no-store' }),
+        fetch('/atlas/api/atlas-directory-groups', { cache: 'no-store' }),
       ]);
       const config = await g.json();
       if (!g.ok) throw Error(config.error || '无法读取分组');
@@ -142,7 +142,7 @@ export function useAtlasDirectory() {
           saveLocalArchives([{ ...latest, title: title.trim(), updatedAt: Date.now() }]),
         );
       } else {
-        await api('/market/api/atlas-archives', 'PATCH', { id: a.id, title });
+        await api('/atlas/api/atlas-archives', 'PATCH', { id: a.id, title });
         await load();
       }
     });
@@ -154,7 +154,7 @@ export function useAtlasDirectory() {
         setLocalArchives(deleteLocalArchive(a.id));
         setSelected((ids) => ids.filter((id) => id !== a.id));
       } else {
-        await api('/market/api/atlas-archives', 'DELETE', { id: a.id });
+        await api('/atlas/api/atlas-archives', 'DELETE', { id: a.id });
         setSelected((ids) => ids.filter((id) => id !== a.id));
         await load();
       }
@@ -172,7 +172,7 @@ export function useAtlasDirectory() {
           saveLocalArchives(members.map((x) => ({ ...x, sortOrder: ids.indexOf(x.id) }))),
         );
       } else {
-        await api('/market/api/atlas-archives/order', 'POST', {
+        await api('/atlas/api/atlas-archives/order', 'POST', {
           groupId: archiveGroup(a, groups),
           ids,
         });
@@ -189,7 +189,7 @@ export function useAtlasDirectory() {
         throw Error('分组已变更，请刷新后重试');
       setLocalGroups(saveDirectoryGroups(checked.data));
     } else {
-      const data = await api('/market/api/atlas-directory-groups', 'PUT', {
+      const data = await api('/atlas/api/atlas-directory-groups', 'PUT', {
         groups: checked.data,
         revision,
       });
@@ -246,7 +246,7 @@ export function useAtlasDirectory() {
           ),
         );
       } else {
-        await api('/market/api/atlas-archives/move', 'POST', { ids, groupId });
+        await api('/atlas/api/atlas-archives/move', 'POST', { ids, groupId });
         await load();
       }
       setSelected([]);
@@ -264,7 +264,7 @@ export function useAtlasDirectory() {
       };
       if (scope === 'local') setLocalArchives(saveLocalArchives([copy]));
       else {
-        await api('/market/api/atlas-archives', 'POST', copy);
+        await api('/atlas/api/atlas-archives', 'POST', copy);
         await load();
       }
     });
