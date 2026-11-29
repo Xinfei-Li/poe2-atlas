@@ -14,11 +14,7 @@
   },
   "routes": [
     {
-      "pattern": "poe2.page/atlas",
-      "zone_name": "poe2.page"
-    },
-    {
-      "pattern": "poe2.page/atlas/*",
+      "pattern": "poe2.page/atlas*",
       "zone_name": "poe2.page"
     }
   ],
@@ -36,11 +32,7 @@
       "preview_urls": false,
       "routes": [
         {
-          "pattern": "preview.poe2.page/atlas",
-          "zone_name": "poe2.page"
-        },
-        {
-          "pattern": "preview.poe2.page/atlas/*",
+          "pattern": "preview.poe2.page/atlas*",
           "zone_name": "poe2.page"
         }
       ],

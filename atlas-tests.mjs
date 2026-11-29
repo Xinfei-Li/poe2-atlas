@@ -414,3 +414,33 @@ test('preview environment adds noindex headers and wrangler.json isolates previe
   assert.notEqual(cfg.env.preview.d1_databases[0].database_id, cfg.d1_databases[0].database_id);
   assert.ok(cfg.env.preview.routes.every((r) => r.pattern.startsWith('preview.poe2.page/')));
 });
+
+test('route patterns match query strings on bare /atlas and worker rejects similar-prefix illegal paths', async () => {
+  const { request, db } = setup();
+  const bareQuery = await request('/atlas?source=bookmark&x=1');
+  assert.equal(bareQuery.status, 308);
+  assert.equal(bareQuery.headers.get('location'), 'https://poe2.page/atlas/?source=bookmark&x=1');
+
+  const jsQuery = await request('/atlas/app-v2.js?v=99');
+  assert.equal(jsQuery.status, 200);
+  assert.equal(await jsQuery.text(), '/atlas/app-v2.js');
+
+  const cssQuery = await request('/atlas/style.css?v=2');
+  assert.equal(cssQuery.status, 200);
+  assert.equal(await cssQuery.text(), '/atlas/style.css');
+
+  for (const illegal of ['/atlas-extra', '/atlas2', '/atlas.html', '/atlas_backup']) {
+    assert.equal((await request(illegal)).status, 404, illegal);
+    assert.equal((await request(illegal + '?a=1')).status, 404, illegal + '?a=1');
+  }
+  db.close();
+
+  const cfg = JSON.parse(readFileSync(new URL('./wrangler.json', import.meta.url), 'utf8'));
+  for (const list of [cfg.routes, cfg.env.preview.routes]) {
+    assert.ok(list.length > 0);
+    for (const r of list) {
+      assert.ok(r.pattern.endsWith('*'), `route must end with * to match query strings: ${r.pattern}`);
+      assert.ok(!r.pattern.includes('?'), `route must not contain ?: ${r.pattern}`);
+    }
+  }
+});
