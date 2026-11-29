@@ -4,6 +4,7 @@
   "account_id": "8f8884351186774d7d094a56599a91e8",
   "compatibility_date": "2026-09-17",
   "workers_dev": true,
+  "preview_urls": false,
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
@@ -27,5 +28,32 @@
       "database_name": "poe2-atlas-db",
       "database_id": "REPLACE_WITH_D1_ID"
     }
-  ]
+  ],
+  "env": {
+    "preview": {
+      "name": "poe2-atlas-preview",
+      "workers_dev": true,
+      "preview_urls": false,
+      "routes": [
+        {
+          "pattern": "preview.poe2.page/atlas",
+          "zone_name": "poe2.page"
+        },
+        {
+          "pattern": "preview.poe2.page/atlas/*",
+          "zone_name": "poe2.page"
+        }
+      ],
+      "vars": {
+        "APP_ENV": "preview"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "poe2-atlas-preview-db",
+          "database_id": "REPLACE_WITH_PREVIEW_D1_ID"
+        }
+      ]
+    }
+  }
 }

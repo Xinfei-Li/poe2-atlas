@@ -4,27 +4,37 @@ import { json } from './http.ts';
 import { atlasAssets } from './routes/assets.ts';
 import { authRoutes } from './routes/auth-routes.ts';
 
+async function routeAtlas(req: Request, env: any): Promise<Response> {
+  const url = new URL(req.url),
+    p = url.pathname;
+  if (p === '/') return Response.redirect(url.origin + '/atlas/' + url.search, 308);
+  if (p !== '/atlas' && !p.startsWith('/atlas/'))
+    return new Response('Not found', { status: 404 });
+  try {
+    if (!['GET', 'HEAD'].includes(req.method) && req.headers.get('origin') !== url.origin)
+      return json({ error: '无效来源' }, 403);
+    const authResponse = await authRoutes(req, env, url);
+    if (authResponse) return authResponse;
+    if (
+      p === '/atlas/api/atlas-directory-groups' ||
+      p === '/atlas/api/atlas-archives' ||
+      p.startsWith('/atlas/api/atlas-archives/')
+    )
+      return await atlasApi(req, env, await admin(req, env));
+    return await atlasAssets(req, env, url);
+  } catch {
+    return json({ error: '服务暂时不可用，请导出本地备份并稍后重试。' }, 503);
+  }
+}
+
 export default {
   async fetch(req: Request, env: any): Promise<Response> {
-    const url = new URL(req.url),
-      p = url.pathname;
-    if (p === '/') return Response.redirect(url.origin + '/atlas/' + url.search, 308);
-    if (p !== '/atlas' && !p.startsWith('/atlas/'))
-      return new Response('Not found', { status: 404 });
-    try {
-      if (!['GET', 'HEAD'].includes(req.method) && req.headers.get('origin') !== url.origin)
-        return json({ error: '无效来源' }, 403);
-      const authResponse = await authRoutes(req, env, url);
-      if (authResponse) return authResponse;
-      if (
-        p === '/atlas/api/atlas-directory-groups' ||
-        p === '/atlas/api/atlas-archives' ||
-        p.startsWith('/atlas/api/atlas-archives/')
-      )
-        return await atlasApi(req, env, await admin(req, env));
-      return await atlasAssets(req, env, url);
-    } catch {
-      return json({ error: '服务暂时不可用，请导出本地备份并稍后重试。' }, 503);
-    }
+    const isPreview = env?.APP_ENV === 'preview';
+    const response = await routeAtlas(req, env);
+    if (!isPreview) return response;
+    const previewResponse = new Response(response.body, response);
+    previewResponse.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    previewResponse.headers.set('X-Poe2-Environment', 'preview');
+    return previewResponse;
   },
 };
