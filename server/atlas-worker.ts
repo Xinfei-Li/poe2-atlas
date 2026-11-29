@@ -19,8 +19,22 @@ async function routeAtlas(req: Request, env: any): Promise<Response> {
       p === '/atlas/api/atlas-directory-groups' ||
       p === '/atlas/api/atlas-archives' ||
       p.startsWith('/atlas/api/atlas-archives/')
-    )
+    ) {
+      if (env?.MIGRATION_READ_ONLY === '1' && !['GET', 'HEAD'].includes(req.method)) {
+        return new Response(
+          JSON.stringify({ error: '正在进行数据迁移切换，当前为只读模式，请稍后重试。', code: 'MIGRATION_READ_ONLY' }),
+          {
+            status: 503,
+            headers: {
+              'Content-Type': 'application/json; charset=utf-8',
+              'Cache-Control': 'no-store',
+              'X-Poe2-Tools-Write-Frozen': '1',
+            },
+          },
+        );
+      }
       return await atlasApi(req, env, await admin(req, env));
+    }
     return await atlasAssets(req, env, url);
   } catch {
     return json({ error: '服务暂时不可用，请导出本地备份并稍后重试。' }, 503);
