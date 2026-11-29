@@ -394,27 +394,6 @@ test('all seasonal trees fit the mobile export and large images stay within the 
     assert.ok(result.sections[i].y > result.sections[i - 1].y + result.sections[i - 1].height);
 });
 
-test('preview environment adds noindex headers and wrangler.json isolates preview worker, routes and D1', async () => {
-  const { db, env: testEnv } = setup();
-  const res = await worker.fetch(new Request('https://preview.poe2.page/atlas/api/atlas-archives'), {
-    ...testEnv,
-    APP_ENV: 'preview',
-  });
-  assert.equal(res.status, 200);
-  assert.equal(res.headers.get('x-robots-tag'), 'noindex, nofollow');
-  assert.equal(res.headers.get('x-poe2-environment'), 'preview');
-  db.close();
-
-  const cfg = JSON.parse(readFileSync(new URL('./wrangler.json', import.meta.url), 'utf8'));
-  assert.equal(cfg.preview_urls, false);
-  assert.ok(cfg.env?.preview, 'env.preview must exist');
-  assert.notEqual(cfg.env.preview.name, cfg.name);
-  assert.equal(cfg.env.preview.vars.APP_ENV, 'preview');
-  assert.notEqual(cfg.env.preview.d1_databases[0].database_name, cfg.d1_databases[0].database_name);
-  assert.notEqual(cfg.env.preview.d1_databases[0].database_id, cfg.d1_databases[0].database_id);
-  assert.ok(cfg.env.preview.routes.every((r) => r.pattern.startsWith('preview.poe2.page/')));
-});
-
 test('route patterns match query strings on bare /atlas and worker rejects similar-prefix illegal paths', async () => {
   const { request, db } = setup();
   const bareQuery = await request('/atlas?source=bookmark&x=1');
@@ -436,12 +415,12 @@ test('route patterns match query strings on bare /atlas and worker rejects simil
   db.close();
 
   const cfg = JSON.parse(readFileSync(new URL('./wrangler.json', import.meta.url), 'utf8'));
-  for (const list of [cfg.routes, cfg.env.preview.routes]) {
-    assert.ok(list.length > 0);
-    for (const r of list) {
-      assert.ok(r.pattern.endsWith('*'), `route must end with * to match query strings: ${r.pattern}`);
-      assert.ok(!r.pattern.includes('?'), `route must not contain ?: ${r.pattern}`);
-    }
+  assert.equal(cfg.preview_urls, false);
+  assert.equal(cfg.env?.preview, undefined);
+  assert.ok(cfg.routes.length > 0);
+  for (const r of cfg.routes) {
+    assert.ok(r.pattern.endsWith('*'), `route must end with * to match query strings: ${r.pattern}`);
+    assert.ok(!r.pattern.includes('?'), `route must not contain ?: ${r.pattern}`);
   }
 });
 

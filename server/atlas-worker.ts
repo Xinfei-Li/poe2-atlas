@@ -43,12 +43,6 @@ async function routeAtlas(req: Request, env: any): Promise<Response> {
 
 export default {
   async fetch(req: Request, env: any): Promise<Response> {
-    const isPreview = env?.APP_ENV === 'preview';
-    const response = await routeAtlas(req, env);
-    if (!isPreview) return response;
-    const previewResponse = new Response(response.body, response);
-    previewResponse.headers.set('X-Robots-Tag', 'noindex, nofollow');
-    previewResponse.headers.set('X-Poe2-Environment', 'preview');
-    return previewResponse;
+    return routeAtlas(req, env);
   },
 };

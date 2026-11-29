@@ -24,28 +24,5 @@
       "database_name": "poe2-atlas-db",
       "database_id": "bf9c0507-a41a-416b-b907-79d6d6e55722"
     }
-  ],
-  "env": {
-    "preview": {
-      "name": "poe2-atlas-preview",
-      "workers_dev": true,
-      "preview_urls": false,
-      "routes": [
-        {
-          "pattern": "preview.poe2.page/atlas*",
-          "zone_name": "poe2.page"
-        }
-      ],
-      "vars": {
-        "APP_ENV": "preview"
-      },
-      "d1_databases": [
-        {
-          "binding": "DB",
-          "database_name": "poe2-atlas-preview-db",
-          "database_id": "4110613c-25d6-4c5c-b2ee-e2534c391e11"
-        }
-      ]
-    }
-  }
+  ]
 }
